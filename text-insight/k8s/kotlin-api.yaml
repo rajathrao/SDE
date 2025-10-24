@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kotlin-api
+  namespace: text-insight
+  labels:
+    app: kotlin-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kotlin-api
+  template:
+    metadata:
+      labels:
+        app: kotlin-api
+    spec:
+      containers:
+      - name: kotlin-api
+        image: text-insight-api:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: ML_SERVICE_URL
+          value: "http://python-ml:5000"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8080
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          timeoutSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kotlin-api
+  namespace: text-insight
+  labels:
+    app: kotlin-api
+spec:
+  selector:
+    app: kotlin-api
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080
+    name: http
+  type: ClusterIP
+
