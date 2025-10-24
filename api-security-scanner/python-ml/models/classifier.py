@@ -34,7 +34,7 @@ class APISecurityClassifier:
     - Pipeline: Chain multiple steps (vectorization + classification)
     - Multi-class vs Binary classification
     
-    Based on production data from Enphase (4,724 shadow APIs, resource metrics)
+    Based on production data analysis (4,724 shadow APIs discovered, resource metrics)
     """
     
     def __init__(self):
@@ -131,7 +131,7 @@ class APISecurityClassifier:
         Train shadow API detection model
         
         🎓 LEARNING: Shadow APIs are undocumented endpoints
-        From Enphase prod: 4,724 shadow resources detected!
+        From production analysis: 4,724 shadow resources detected!
         
         Indicators:
         - Not in OpenAPI spec

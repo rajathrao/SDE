@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: kotlin-api
-  namespace: text-insight
+  namespace: user-rajath
   labels:
     app: kotlin-api
 spec:
@@ -51,7 +51,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: kotlin-api
-  namespace: text-insight
+  namespace: user-rajath
   labels:
     app: kotlin-api
 spec:

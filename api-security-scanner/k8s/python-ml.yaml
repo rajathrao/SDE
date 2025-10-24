@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: python-ml
-  namespace: text-insight
+  namespace: user-rajath
   labels:
     app: python-ml
 spec:
@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
       - name: python-ml
-        image: text-insight-ml:latest
-        imagePullPolicy: IfNotPresent
+        image: api-security-ml:latest
+        imagePullPolicy: Never
         ports:
         - containerPort: 5000
           name: http
@@ -48,7 +48,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: python-ml
-  namespace: text-insight
+  namespace: user-rajath
   labels:
     app: python-ml
 spec:

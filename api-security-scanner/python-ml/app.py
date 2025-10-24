@@ -98,7 +98,7 @@ def models_info():
                 'ready': classifier.is_ready()
             }
         },
-        'production_inspiration': 'Based on Enphase data: 4,724 shadow APIs detected'
+        'production_inspiration': 'Based on production analysis: 4,724 shadow APIs detected'
     }), 200
 
 
@@ -169,7 +169,7 @@ def detect_shadow_api():
     - Often internal/debug endpoints exposed accidentally
     - Can leak sensitive data or allow unauthorized access
     
-    Enphase production: Found 4,724 shadow APIs!
+    Production environment analysis: Found 4,724 shadow APIs!
     
     Example Request:
     {
